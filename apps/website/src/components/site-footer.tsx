@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Code2 } from "lucide-react";
-import { Logo } from "@/components/logo";
+import { Logo } from "@element-view/ui";
 import { siteConfig } from "@/config/site";
 
 export function SiteFooter() {

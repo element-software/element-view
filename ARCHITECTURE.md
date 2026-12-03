@@ -1,6 +1,19 @@
 # Future application architecture
 
-This document describes the intended direction. Only the marketing website exists today.
+This document describes the intended direction. Today the repository contains the marketing website and an experimental web viewer.
+
+## Web viewer (experimental)
+
+```text
+Browser ──(API + WebRTC offer/answer)──▶ local Next.js server ──▶ Frigate / go2rtc
+   ▲                                                                    │
+   └────────────────── WebRTC media, direct on the LAN ─────────────────┘
+```
+
+- `apps/viewer` runs on a machine on the user's network. Its route handlers (`/api/cameras`, `/api/webrtc`) are stateless pass-throughs, needed because Frigate and go2rtc don't send CORS headers.
+- Connection details live only in browser storage and are sent with each request. The server validates them (local network hosts only, same-origin JSON requests only) and never stores or logs them.
+- WebRTC uses no ICE servers, so media stays on the LAN.
+- go2rtc is the first media path because it already converts RTSP from NVRs and cameras into browser-playable WebRTC.
 
 ## System shape
 
